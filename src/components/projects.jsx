@@ -2,6 +2,7 @@ import Link from './link';
 
 export default function Projects({ data }) {
   const { title, list } = data;
+  if (!list || list.length === 0) return null;
 
   return (
     <section className="projects">

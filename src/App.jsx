@@ -1,10 +1,4 @@
 import * as React from 'react';
-import {
-  FaCheckSquare as FullCheckIcon,
-  FaRegCheckSquare as CheckIcon,
-  FaRegComment as CommentIcon,
-  FaRegNewspaper as NewspaperIcon,
-} from 'react-icons/fa';
 
 import Details from './components/details';
 import FullName from './components/full-name';
@@ -26,6 +20,12 @@ import allData from './data';
 // │ certificates    │                       │
 // │ publications    │                       │
 // └─────────────────┴───────────────────────┘
+//
+// Resume data is pure JSON (src/data/resume.json). Icons are referenced by
+// string keys (e.g. "book") and resolved via components/icon-map.jsx. This
+// keeps the data layer safe for AI mutation (pypes AI resume editor edits
+// this JSON shape; see frontend/lib/resume-schema.ts in pypes for the
+// canonical schema).
 export default function App() {
   const data = allData.resume;
 
@@ -34,11 +34,11 @@ export default function App() {
       <div className="page">
         <div className="column left">
           <Details data={data.contact} />
-          <Details data={data.keySkills} defaultIcon={<FullCheckIcon />} />
-          <Details data={data.additionalSkills} defaultIcon={<CheckIcon />} />
-          <Details data={data.languages} defaultIcon={<CommentIcon />} />
+          <Details data={data.keySkills} defaultIconKey="check-filled" />
+          <Details data={data.additionalSkills} defaultIconKey="check" />
+          <Details data={data.languages} defaultIconKey="comment" />
           <Details data={data.interests} />
-          <Details data={data.certificates} defaultIcon={<NewspaperIcon />} />
+          <Details data={data.certificates} defaultIconKey="newspaper" />
           <Details data={data.publications} />
         </div>
 

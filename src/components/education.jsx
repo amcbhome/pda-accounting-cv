@@ -2,6 +2,7 @@ import { format } from '../utils';
 
 export default function Education({ data }) {
   const { title, list } = data;
+  if (!list || list.length === 0) return null;
 
   return (
     <section className="education">

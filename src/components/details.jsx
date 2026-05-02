@@ -1,8 +1,10 @@
-import { FaQuestion } from 'react-icons/fa';
 import Link from './link';
+import { iconFor } from './icon-map';
 
-export default function Details({ data, defaultIcon = <FaQuestion /> }) {
+export default function Details({ data, defaultIconKey = null }) {
   const { title, list } = data;
+  if (!list || list.length === 0) return null;
+  const fallback = defaultIconKey ? iconFor(defaultIconKey) : null;
 
   return (
     <section className="details">
@@ -10,7 +12,7 @@ export default function Details({ data, defaultIcon = <FaQuestion /> }) {
       <ul>
         {list.map(({ icon, text, url }) => (
           <li key={text}>
-            {icon || defaultIcon}
+            {icon ? iconFor(icon) : fallback}
             {url ? <Link to={url}>{text}</Link> : text}
           </li>
         ))}
